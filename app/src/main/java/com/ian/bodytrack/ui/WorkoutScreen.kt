@@ -81,6 +81,7 @@ import com.ian.bodytrack.workout.Exercise
 import com.ian.bodytrack.workout.ExerciseCatalog
 import com.ian.bodytrack.workout.ExerciseFigure
 import com.ian.bodytrack.workout.MuscleGroup
+import com.ian.bodytrack.workout.MuscleMaps
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -322,6 +323,7 @@ private fun ExerciseDetail(vm: MainViewModel, ex: Exercise, day: Long, modifier:
                         else -> Text("沒有示意圖，可以附上器材照片", color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+                MuscleMaps(ex.primary, ex.synergists, ex.antagonists, Modifier.fillMaxWidth().padding(top = 8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (photo != null && ex.figure != null) {
                         TextButton(onClick = { showPhoto = !showPhoto }) { Text(if (showPhoto) "看示意圖" else "看照片") }

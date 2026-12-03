@@ -40,6 +40,13 @@ enum class Muscle(val zh: String, val en: String) {
     TIB_ANT("脛前肌", "Tibialis anterior");
 
     val label: String get() = "$zh $en"
+
+    companion object {
+        /** 從「胸大肌 Pectoralis major」這類字串找出肌肉（自訂動作的文字也適用）；多個符合時取名稱最長者。 */
+        fun parse(s: String): Muscle? = entries
+            .filter { s.contains(it.zh) || s.contains(it.en, ignoreCase = true) }
+            .maxByOrNull { maxOf(if (s.contains(it.zh)) it.zh.length else 0, if (s.contains(it.en, true)) it.en.length else 0) }
+    }
 }
 
 enum class MuscleGroup(val zh: String, val en: String) {
