@@ -6,7 +6,8 @@
 個人用 Android App，記錄並分析減脂與增肌進度：
 - 皮尺、脂肪夾、InBody 770、進度照片
 - Omron HBF-702T 體組成（CSV 匯入、Health Connect 同步）
-- 重訓紀錄（內建動作庫＋動態示意圖＋肌群資訊）
+- 重訓紀錄（內建動作庫＋動態示意圖＋三視角肌肉圖＋肌群資訊，英文可點擊發音）
+- 柔術寢技對照（中文／日文／英文，男聲發音）
 - 骨架分析（身形示意圖、骨架比例、Casey Butt 潛力、目標差距）
 - 匯出 JSON／CSV 給 Claude 分析
 
@@ -34,6 +35,8 @@
 | `health/HealthConnectSync.kt` | 讀取體重、體脂、去脂體重、BMR |
 | `workout/ExerciseCatalog.kt` | 肌肉、部位、器材 enum 與 44 個內建動作 |
 | `workout/Figure.kt` | 角度式人體模型與動畫渲染（Pose / Equip / ExerciseFigure） |
+| `workout/MuscleMap.kt` | 正面／背面／側面肌肉圖，主要紅、協同黃、拮抗綠＋編號 |
+| `jiujitsu/Techniques.kt` | 柔術寢技（壓制技、絞技、關節技）中日英名稱與日文讀音 |
 | `ui/` | 各分頁畫面：量測（皮尺、脂肪夾、InBody、照片）、重訓、圖表、骨架、資料 |
 
 ## 必須遵守的慣例

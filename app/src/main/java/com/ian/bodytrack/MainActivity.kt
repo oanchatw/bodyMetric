@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.ShowChart
+import androidx.compose.material.icons.filled.SportsMartialArts
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -40,6 +41,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ian.bodytrack.ui.ChartScreen
 import com.ian.bodytrack.ui.DataScreen
 import com.ian.bodytrack.ui.FrameScreen
+import com.ian.bodytrack.ui.JiujitsuScreen
 import com.ian.bodytrack.ui.MeasureScreen
 import com.ian.bodytrack.ui.WorkoutScreen
 
@@ -70,6 +72,7 @@ fun App(vm: MainViewModel = viewModel()) {
     val tabs = listOf(
         Tab("量測", Icons.Filled.Edit),
         Tab("重訓", Icons.Filled.FitnessCenter),
+        Tab("柔術", Icons.Filled.SportsMartialArts),
         Tab("圖表", Icons.Filled.ShowChart),
         Tab("骨架", Icons.Filled.AccessibilityNew),
         Tab("資料", Icons.Filled.FolderOpen),
@@ -104,8 +107,9 @@ fun App(vm: MainViewModel = viewModel()) {
         when (selected) {
             0 -> MeasureScreen(vm, mod)
             1 -> WorkoutScreen(vm, mod)
-            2 -> ChartScreen(vm, mod)
-            3 -> FrameScreen(vm, mod)
+            2 -> JiujitsuScreen(mod)
+            3 -> ChartScreen(vm, mod)
+            4 -> FrameScreen(vm, mod)
             else -> DataScreen(vm, mod)
         }
     }
