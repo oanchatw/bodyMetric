@@ -91,19 +91,19 @@ fun TapeTab(vm: MainViewModel, modifier: Modifier = Modifier) {
         }
         MeasureField.entries.groupBy { it.group }.forEach { (group, fields) ->
             item { Text(group, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp)) }
-            items(fields.chunked(2)) { pair ->
+            items(pairForForm(fields) { it.label }) { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { f ->
                         OutlinedTextField(
                             value = inputs[f] ?: "",
                             onValueChange = { v -> inputs[f] = v.filter { it.isDigit() || it == '.' } },
-                            label = { Text("${f.label} cm", maxLines = 1) },
+                            label = { Text(f.label, maxLines = 1) },
+                            suffix = { Text("cm") },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             modifier = Modifier.weight(1f),
                         )
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
@@ -150,4 +150,24 @@ fun TapeTab(vm: MainViewModel, modifier: Modifier = Modifier) {
         }
         item { Spacer(Modifier.padding(bottom = 24.dp)) }
     }
+}
+
+/** 兩欄排版，維持原順序；標籤超過 [maxLen] 字的欄位自己佔一整列，避免標籤被截斷。落單的欄位也佔滿整列。 */
+internal fun <T> pairForForm(fields: List<T>, maxLen: Int = 7, label: (T) -> String): List<List<T>> {
+    val rows = mutableListOf<List<T>>()
+    var pending: T? = null
+    for (f in fields) {
+        if (label(f).length > maxLen) {
+            pending?.let { rows.add(listOf(it)) }
+            pending = null
+            rows.add(listOf(f))
+        } else if (pending == null) {
+            pending = f
+        } else {
+            rows.add(listOf(pending, f))
+            pending = null
+        }
+    }
+    pending?.let { rows.add(listOf(it)) }
+    return rows
 }

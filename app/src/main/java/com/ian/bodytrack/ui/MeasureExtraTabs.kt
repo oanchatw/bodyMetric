@@ -127,19 +127,19 @@ fun InBodyTab(vm: MainViewModel, modifier: Modifier = Modifier) {
         }
         InBodyField.entries.groupBy { it.group }.forEach { (group, fields) ->
             item { Text(group, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 8.dp)) }
-            items(fields.chunked(2)) { pair ->
+            items(pairForForm(fields) { it.label }) { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { f ->
                         OutlinedTextField(
                             value = inputs[f] ?: "",
                             onValueChange = { v -> inputs[f] = v.filter { it.isDigit() || it == '.' }; fromOcr.remove(f) },
-                            label = { Text((if (f in fromOcr) "✎ " else "") + f.label + if (f.unit.isNotEmpty()) " ${f.unit}" else "", maxLines = 1) },
+                            label = { Text((if (f in fromOcr) "✎ " else "") + f.label, maxLines = 1) },
+                            suffix = if (f.unit.isNotEmpty()) { { Text(f.unit) } } else null,
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                             modifier = Modifier.weight(1f),
                         )
                     }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
         }
