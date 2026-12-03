@@ -88,8 +88,15 @@ fun FrameScreen(vm: MainViewModel, modifier: Modifier = Modifier) {
             Kv("手腕／腳踝", "${f.wristCm?.f1() ?: "—"} / ${f.ankleCm?.f1() ?: "—"} cm")
             if (h != null && f.wristCm != null) {
                 val (r, label) = Analysis.frameClass(h, f.wristCm)
-                Kv("身高÷手腕", "${r.f2()} → $label")
+                Kv("身高÷手腕", "${r.f2()} → $label（美國標準，對高個子偏嚴）")
             }
+            if (h != null && f.elbowCm != null) {
+                val (mid, label) = Analysis.elbowFrame(h, f.elbowCm)
+                Kv("肘寬", "${f.elbowCm.f1()} cm → $label（此身高中骨架 ${mid.start.f1()}–${mid.endInclusive.f1()} cm）")
+            } else {
+                Kv("肘寬", "未量（量骨頭寬度，比手腕更準）")
+            }
+            Kv("膝寬", f.kneeCm?.let { k -> "${k.f1()} cm" + (h?.let { "（÷身高 ${(k / it * 100).f1()}%；僅記錄，沒有可靠的分級表）" } ?: "") } ?: "未量")
             f.biacromialCm?.let { bi ->
                 Kv("肩峰寬", "${bi.f1()} cm")
                 h?.let { Kv("肩峰寬÷身高", "${(bi / it).f2()}（男性常見 0.22–0.23）") }
@@ -241,8 +248,8 @@ private fun FrameEditDialog(f: FrameProfile, onDismiss: () -> Unit, onSave: (Fra
         Triple("ankle", "腳踝 cm", f.ankleCm),
         Triple("biacromial", "肩峰寬 cm", f.biacromialCm),
         Triple("pelvis", "骨盆寬（髂嵴骨骼）cm", f.pelvisCm),
-        Triple("elbow", "手肘寬 cm（選填）", f.elbowCm),
-        Triple("knee", "膝蓋寬 cm（選填）", f.kneeCm),
+        Triple("elbow", "肘寬（肱骨內外上髁）cm", f.elbowCm),
+        Triple("knee", "膝寬（股骨內外髁）cm", f.kneeCm),
         Triple("birthYear", "出生年（西元，脂肪夾公式用）", f.birthYear?.toDouble()),
         Triple("tWeight", "目標 體重 kg", f.tWeight),
         Triple("tBodyFat", "目標 體脂 %", f.tBodyFat),

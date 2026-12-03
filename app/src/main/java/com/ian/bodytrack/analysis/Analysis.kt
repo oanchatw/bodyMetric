@@ -87,6 +87,27 @@ object Analysis {
         return r to label
     }
 
+    /**
+     * 肘寬（肱骨內外上髁寬）判骨架：大都會人壽 1983 男性表。
+     * 原表身高含 1 吋鞋跟，這裡已換成赤腳身高；回傳中骨架範圍（cm）與判定。
+     */
+    fun elbowFrame(heightCm: Double, elbowCm: Double): Pair<ClosedFloatingPointRange<Double>, String> {
+        val inch = 2.54
+        val medium = when {
+            heightCm < 160.0 -> 2.5 * inch..2.875 * inch
+            heightCm < 170.2 -> 2.625 * inch..2.875 * inch
+            heightCm < 180.3 -> 2.75 * inch..3.0 * inch
+            heightCm < 190.5 -> 2.75 * inch..3.125 * inch
+            else -> 2.875 * inch..3.25 * inch
+        }
+        val label = when {
+            elbowCm < medium.start -> "小骨架"
+            elbowCm <= medium.endInclusive -> "中骨架"
+            else -> "大骨架"
+        }
+        return medium to label
+    }
+
     /** 骨盆寬（髂嵴骨骼）是否像骨頭而非軟組織。 */
     fun pelvisPlausible(pelvisCm: Double?): Boolean = pelvisCm != null && pelvisCm in 24.0..36.0
 

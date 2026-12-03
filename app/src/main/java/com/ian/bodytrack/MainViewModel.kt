@@ -80,7 +80,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         dao.upsertFrame(
             FrameProfile(
-                heightCm = 183.0, wristCm = 16.0, ankleCm = 25.0, biacromialCm = 41.0, pelvisCm = null, birthYear = 1986,
+                heightCm = 183.0, wristCm = 17.0, ankleCm = 25.0, biacromialCm = 41.0, pelvisCm = null, birthYear = 1986,
                 tWeight = 94.0, tBodyFat = 15.0, tFfm = 79.5, tWaist = 88.0, tChest = 112.0,
                 tShoulderCirc = 130.0, tHip = 98.0, tArm = 42.0, tForearm = 32.5,
             )
@@ -281,7 +281,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return buildString {
             appendLine("【體態追蹤摘要】產生日期 ${LocalDate.now()}（單位：公分、公斤）")
             f?.let {
-                appendLine("骨架：身高 ${it.heightCm}、手腕 ${it.wristCm}、腳踝 ${it.ankleCm}、肩峰寬 ${it.biacromialCm}、骨盆寬 ${it.pelvisCm ?: "未量"}")
+                appendLine("骨架：身高 ${it.heightCm}、手腕 ${it.wristCm}、腳踝 ${it.ankleCm}、肩峰寬 ${it.biacromialCm}、骨盆寬 ${it.pelvisCm ?: "未量"}、肘寬 ${it.elbowCm ?: "未量"}、膝寬 ${it.kneeCm ?: "未量"}")
             }
             if (b.isNotEmpty()) {
                 val w = Analysis.recentMean(b, { it.weight })
