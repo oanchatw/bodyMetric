@@ -13,12 +13,12 @@
 使用者的手機是 Pixel 8（Android 14+，內建 Health Connect）。
 
 ## 技術棧與版本
-- Kotlin 2.1.0、AGP 8.7.3、Gradle 8.11.1、JDK 17
+- Kotlin 2.1.0、AGP 8.9.1、Gradle 8.11.1、JDK 17
 - Jetpack Compose（BOM 2024.12.01 → material3 1.3.1）
 - Room 2.6.1（KSP 2.1.0-1.0.29），kotlinx.serialization 1.7.3
 - androidx.health.connect:connect-client 1.1.0
 - ML Kit text-recognition-chinese 16.0.1（離線 OCR）
-- minSdk 29、compileSdk/targetSdk 35
+- minSdk 29、compileSdk 36、targetSdk 35
 - 沒有其他第三方 UI/圖表函式庫：圖表、身形圖、動作示意圖都是自己用 Canvas 畫的
 
 ## 目錄結構（app/src/main/java/com/ian/bodytrack）
