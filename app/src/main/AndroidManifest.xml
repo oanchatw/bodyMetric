@@ -10,6 +10,13 @@
 
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- Android 11+ 要宣告才找得到 TTS 引擎（肌肉英文發音） -->
+        <intent>
+            <action android:name="android.speech.tts.engine.CHECK_TTS_DATA" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application

@@ -28,6 +28,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
@@ -300,12 +301,14 @@ private fun ExerciseDetail(vm: MainViewModel, ex: Exercise, day: Long, modifier:
         uri?.let { vm.setPhoto(ex.id, it); showPhoto = true }
     }
 
+    val speaker = rememberSpeaker()
+
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "返回") }
             Column(Modifier.weight(1f)) {
                 Text(ex.zh, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text(ex.en, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (ex.en.isNotBlank()) SpeakableEn(ex.en, speaker)
             }
         }
 
@@ -334,9 +337,9 @@ private fun ExerciseDetail(vm: MainViewModel, ex: Exercise, day: Long, modifier:
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("Info", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                MuscleList("主要肌群 Primary movers", ex.primary)
-                MuscleList("協同肌群 Synergists", ex.synergists)
-                MuscleList("拮抗肌群 Antagonists", ex.antagonists)
+                MuscleList("主要肌群 Primary movers", ex.primary, speaker)
+                MuscleList("協同肌群 Synergists", ex.synergists, speaker)
+                MuscleList("拮抗肌群 Antagonists", ex.antagonists, speaker)
                 if (ex.cues.isNotEmpty()) {
                     Text("動作要點", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
                     ex.cues.forEach { Text("・$it", style = MaterialTheme.typography.bodySmall) }
@@ -414,10 +417,32 @@ private fun ExerciseDetail(vm: MainViewModel, ex: Exercise, day: Long, modifier:
 }
 
 @Composable
-private fun MuscleList(title: String, list: List<String>) {
+private fun MuscleList(title: String, list: List<String>, speaker: Speaker) {
     Text(title, style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 4.dp))
     if (list.isEmpty()) Text("—", style = MaterialTheme.typography.bodySmall)
-    list.forEach { Text("・$it", style = MaterialTheme.typography.bodySmall) }
+    list.forEach { item ->
+        val (zh, en) = splitZhEn(item)
+        if (en == null) {
+            Text("・$item", style = MaterialTheme.typography.bodySmall)
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("・$zh ", style = MaterialTheme.typography.bodySmall)
+                SpeakableEn(en, speaker)
+            }
+        }
+    }
+}
+
+/** 點一下念出英文，方便邊看邊背。 */
+@Composable
+private fun SpeakableEn(en: String, speaker: Speaker) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.clickable { speaker.speak(en) }.padding(vertical = 3.dp),
+    ) {
+        Text(en, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f, fill = false))
+        Icon(Icons.AutoMirrored.Filled.VolumeUp, "發音", Modifier.padding(start = 4.dp).size(16.dp), tint = MaterialTheme.colorScheme.primary)
+    }
 }
 
 @Composable
